@@ -2,18 +2,18 @@
   "initialSlug": "001",
   "planetPath": "/planet.webm",
   "animate": true,
-  "defaultTitle": "MSMC |",
+  "defaultTitle": "URF |",
   "icon": "/faction-logos/msmc.svg",
   "header": {
-    "planet": "Heiligtum-6 'Deep Blue'",
-    "year": "5017u",
-    "system": "Heiligtum",
-    "gate": "Rào Cỏ",
-    "ring": "Annamite",
-    "headerTitle": "Mirrorsmoke",
-    "headerSubtitle": "Mercenary Company",
-    "subheaderTitle": "Contract Work",
-    "subheaderSubtitle": "Sierra-Whiskey-Alpha-Golf"
+    "planet": "Hercynia",
+    "year": "5014u",
+    "system": "[REDACTED]",
+    "gate": "[REDACTED]",
+    "ring": "Atlas 4",
+    "headerTitle": "Union",
+    "headerSubtitle": "Relief Force",
+    "subheaderTitle": "Llamada de Auxilio",
+    "subheaderSubtitle": "Tango-Papa-Kilo"
   },
   "pilotSpecialInfo": {}
 }

@@ -12,19 +12,19 @@
         <div class="mech-column">
           <div v-if="mainMounts.length > 0" class="gear-row mech-mount">
             <div v-for="mainMount in mainMounts" class="main-mount">
-              <h1>Main Mount</h1>
+              <h1>Montura Principal</h1>
               <h2>{{ mainMount.flavorName }}</h2>
             </div>
           </div>
           <div v-if="flexMounts.length > 0 && flexMounts.some(element => element.id !== null)" class="gear-row mech-mount">
             <div v-for="flexMount in flexMounts" class="flex-mount">
-              <h1>Flex Mount</h1>
+              <h1>Montura Flexible</h1>
               <h2>{{ flexMount.flavorName }}</h2>
             </div>
           </div>
           <div v-if="heavyMounts.length > 0" class="gear-row mech-mount">
             <div v-for="heavyMount in heavyMounts" class="heavy-mount">
-              <h1>Heavy Mount</h1>
+              <h1>Montura Pesada</h1>
               <h2>{{ heavyMount.flavorName }}</h2>
             </div>
           </div>
@@ -32,13 +32,13 @@
         <div class="mech-column">
           <div v-if="mechSystems.length > 0" class="gear-row mech-system">
             <div v-for="system in mechSystems" class="system">
-              <h1>System</h1>
+              <h1>Sistema</h1>
               <h2>{{ system.flavorName }}</h2>
             </div>
           </div>
           <div v-else class="no-systems">
-            <h1>SYSTEMS</h1>
-            <h2>ERR: NO SYSTEMS FOUND</h2>
+            <h1>SISTEMAS</h1>
+            <h2>ERR: NO SE ENCONTRARON SISTEMAS</h2>
           </div>
         </div>
       </div>
@@ -51,7 +51,7 @@
     <div class="mech-header-container">
       <div class="section-header clipped-medium-backward-mech">
         <img src="/icons/mech.svg">
-        <h1>Mech Artwork</h1>
+        <h1>Ilustración del Mech</h1>
       </div>
       <div class="rhombus-back">
         &nbsp;
@@ -173,7 +173,7 @@ export default {
       let resolveMechSystems = (item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.systemsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "ERR: DATA NOT FOUND";
+        item.flavorName = mountObj?.name || "ERR: DATOS NO ENCONTRADOS";
 
         this.mechSystems = [...this.mechSystems, item]
       }

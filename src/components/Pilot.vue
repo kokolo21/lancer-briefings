@@ -8,7 +8,7 @@
       <div class="col"><img src="/faction-logos/msmc.svg"></div>
     </div>
     <div class="body">
-      <div class="add-padding"> Union Administrative RM-4 Pilot Identification Protocol (IDENT) Record
+      <div class="add-padding"> Registro de Protocolo de Identificación de Piloto (IDENT) Administrativo RM-4 de la Unión
         {{ pilot.id }} </div>
       <div class="flex-container-rows">
         <div class="row add-padding">
@@ -17,23 +17,23 @@
         <div class="row flex-container-cols add-padding">
           <div class="col grow-max flex-container-rows" style="padding-top:5px">
             <div class="row flex-container-cols">
-              <div class="col col-primary"><span class="flavor-text"> Callsign: <b class="accent--text">{{
-                capitalize(pilot.callsign) }}</b><br> Name (or legal alias): <b class="accent--text">{{ pilot.name
-                    }}</b><br> Background: <b class="accent--text"> {{ pilot.background }} </b></span></div>
-              <div class="col">CALLSIGN AVAILABLE <br> IDENTITY
-                VERIFIED <br> PH/HR DATA REGISTERED</div>
+              <div class="col col-primary"><span class="flavor-text"> Indicativo: <b class="accent--text">{{
+                capitalize(pilot.callsign) }}</b><br> Nombre (o alias legal): <b class="accent--text">{{ pilot.name
+                    }}</b><br> Trasfondo: <b class="accent--text"> {{ pilot.background }} </b></span></div>
+              <div class="col">INDICATIVO DISPONIBLE <br> IDENTIDAD
+                VERIFICADA <br> DATOS PH/HR REGISTRADOS</div>
             </div>
-            <div style="padding-top:5px"> FRAME CONFIGURATION OPTIONS <span class="subtle--text">("H.A.S.E"
-                OMNINET VAULT REMIT)</span></div>
+            <div style="padding-top:5px"> OPCIONES DE CONFIGURACIÓN DE ARMAZÓN <span class="subtle--text">(REMESA DE BÓVEDA OMNINET
+                "H.A.S.E")</span></div>
             <div class="row" style="padding-top:5px"><span style="font-size: 22px; line-height: 15px;"> [
-                HULL: <span class="stat-text accent--text" style="font-size: 24px;"> {{ pilot.mechSkills[0] }} </span>
+                CASCO: <span class="stat-text accent--text" style="font-size: 24px;"> {{ pilot.mechSkills[0] }} </span>
                 AGI: <span class="stat-text accent--text" style="font-size: 24px;"> {{ pilot.mechSkills[1] }} </span>
-                SYS: <span class="stat-text accent--text" style="font-size: 24px;"> {{ pilot.mechSkills[2] }} </span>
-                ENG: <span class="stat-text accent--text" style="font-size: 24px;"> {{ pilot.mechSkills[3] }} </span> ]
+                SIS: <span class="stat-text accent--text" style="font-size: 24px;"> {{ pilot.mechSkills[2] }} </span>
+                ING: <span class="stat-text accent--text" style="font-size: 24px;"> {{ pilot.mechSkills[3] }} </span> ]
               </span></div>
             <div class="row flex-container-cols">
               <div class="col col-share">
-                <span>PILOT SKILL TRIGGER AUDIT</span>
+                <span>AUDITORÍA DE HABILIDADES DE PILOTO</span>
                 <br>
                 <div class="chip-container" v-for="skill in pilot.skills" :key="skill.id">
                   <span class="chip"><i aria-hidden="true" class="notranslate cci cci-skill"></i>{{ getSkill(skill)
@@ -41,7 +41,7 @@
                 </div>
               </div>
               <div class="col col-share">
-                <span>PILOT TALENT AUDIT</span>
+                <span>AUDITORÍA DE TALENTOS DE PILOTO</span>
                 <br>
                 <div class="chip-container" v-for="talent in pilot.talents" :key="talent.id">
                   <span class="chip"><i aria-hidden="true" class="notranslate cci cci-talent"></i>{{
@@ -51,7 +51,7 @@
             </div>
             <div v-if="pilot.level > 0" class="row flex-container-cols">
               <div class="col" style="padding-top:5px">
-                <span>PROCUREMENT LICENSE AUDIT: LEVEL {{ pilot.level }}</span>
+                <span>AUDITORÍA DE LICENCIAS DE ADQUISICIÓN: NIVEL {{ pilot.level }}</span>
                 <br>
                 <div class="chip-container" v-for="license in pilot.licenses" :key="license.id">
                   <span class="chip"><i aria-hidden="true" class="notranslate cci cci-license"></i>{{
@@ -77,7 +77,7 @@
                 style="font-size: 36px; margin-top:36px;"></i>
             </div>
             <div style="width:100%">
-              BIOMETRIC RECORD VALID [[{{ randomNumber(14, 22) }}PB]]<br />
+              REGISTRO BIOMÉTRICO VÁLIDO [[{{ randomNumber(14, 22) }}PB]]<br />
               OHM C//{{ timeStamp(pilot.save.lastModified) }}
             </div>
           </div>
@@ -85,7 +85,7 @@
         <div class="row biometrics-container">
           <div class="mech-record flex-container-cols" @click="mechModal">
             <div style="width:100%">
-              MECHANICAL BLUEPRINT VALID [[{{ randomNumber(14, 22) }}TB]] <br />
+              PLANO MECÁNICO VÁLIDO [[{{ randomNumber(14, 22) }}TB]] <br />
               {{ activeMech.manufacturer.toUpperCase() }}-{{ activeMech.frame_name.toUpperCase() }} :: "{{ activeMech.name.toUpperCase() }}"
             </div>
             <div>
@@ -98,17 +98,17 @@
       </div>
       <hr role="separator" aria-orientation="horizontal" class="ma-2 v-divider theme--dark">
       <div class="row row--dense"><span class="overline" style="line-height: 13px !important; opacity: 0.4;">
-          Improper use of this IDENT record and/or its constituent data by the record holder or any other
-          persons is punishable under the DoJ/HR A-645-c. This record is the property of the Union
-          Administrative Office and the information herein must be transmitted on request under
-          NDL-C-DISCORDANT-BREATH encryption protocols. This RM-4 record must be updated every five (5)
-          Cradle
-          Standard Years of objective time to retain GMS licensing rights. Far-field operatives that
-          anticipate deployments lasting longer than five Cradle Standard Years that have not been issued
-          a
-          man-portable Omninet Hook should apply for the RM-11-B IDENT Supplemental (b) Extension. Contact
-          your local Union Adminstrative Officer for any other matters regarding this
-          record.  V-CDL//M-265-114-831 (A) </span></div>
+          El uso indebido de este registro IDENT y/o de sus datos constituyentes por parte del titular del registro o cualquier otra
+          persona es punible bajo la norma DoJ/HR A-645-c. Este registro es propiedad de la Oficina Administrativa de la Unión
+          y la información aquí contenida debe transmitirse previa solicitud bajo los protocolos de cifrado
+          NDL-C-DISCORDANT-BREATH. Este registro RM-4 debe actualizarse cada cinco (5)
+          Años Estándar de
+          Cuna de tiempo objetivo para conservar los derechos de licencia de GMS. Los operativos de campo lejano que
+          prevean despliegues de más de cinco Años Estándar de Cuna sin haber recibido
+          un
+          Enlace Omninet portátil deben solicitar la Extensión Suplementaria (b) RM-11-B IDENT. Contacte
+          con su Oficial Administrativo de la Unión local para cualquier otro asunto relacionado con este
+          registro.  V-CDL//M-265-114-831 (A) </span></div>
     </div>
   </div>
 </template>
@@ -224,7 +224,7 @@ export default {
         identName += `${part}.`
       })
       identName += identFirstName;
-			return `Union Administrative RM-4 Pilot Identification Protocol (IDENT) Record ${identName}: ${this.pilot.id} // ${this.pilot.background} // LOADOUT ${this.pilot.loadout.id} - MECH ${this.pilot.mechs[0].id} // HARDPOINTS ${this.pilot.mechs[0].loadouts[0].id}`;
+			return `Registro de Protocolo de Identificación de Piloto (IDENT) Administrativo RM-4 de la Unión ${identName}: ${this.pilot.id} // ${this.pilot.background} // EQUIPAMIENTO ${this.pilot.loadout.id} - MECH ${this.pilot.mechs[0].id} // ANCLAJES ${this.pilot.mechs[0].loadouts[0].id}`;
 		},
     pilotInfo() {
       const info = this.pilot
@@ -232,7 +232,7 @@ export default {
       let resolveGear = (type, item, idx, arr) => {
         item = item || {id: "", flavorName: ""};
         const gear = this.pilotGear.find((obj) => { return item.id === obj.id }) || null;
-        item.flavorName = gear?.name || "ERR: DATA NOT FOUND";
+        item.flavorName = gear?.name || "ERR: DATOS NO ENCONTRADOS";
         arr[idx] = item;
       }
 
@@ -287,11 +287,11 @@ export default {
       let response = "<p>"
 
       if (this.pilot.text_appearance !== "") {
-        response += `<h2>APPEARANCE</h2> ${this.pilot.text_appearance} </hr>`;
+        response += `<h2>APARIENCIA</h2> ${this.pilot.text_appearance} </hr>`;
       }
 
       if (this.pilot.history !== "") {
-        response += `<h2>HISTORY</h2> ${this.pilot.history} </hr>`;
+        response += `<h2>HISTORIAL</h2> ${this.pilot.history} </hr>`;
       }
 
       response += "</p>"

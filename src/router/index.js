@@ -13,24 +13,24 @@ const routes = [
 	},
 	{
 		path: "/status",
-		name: "Mission Status",
+		name: "Estado de Misión",
 		component: Status,
 		props: true,
-		meta: { title: `${DEFAULT_TITLE} MISSION STATUS` },
+		meta: { title: `${DEFAULT_TITLE} ESTADO DE MISIÓN` },
 	},
 	{
 		path: "/pilots",
-		name: "Pilots",
+		name: "Pilotos",
 		component: Pilots,
 		props: true,
-		meta: { title: `${DEFAULT_TITLE} PILOT ROSTER` },
+		meta: { title: `${DEFAULT_TITLE} LISTA DE PILOTOS` },
 	},
 	{
 		path: "/events",
-		name: "Events",
+		name: "Eventos",
 		component: Events,
 		props: true,
-		meta: { title: `${DEFAULT_TITLE} EVENTS LOG` },
+		meta: { title: `${DEFAULT_TITLE} REGISTRO DE EVENTOS` },
 	},
 ];
 

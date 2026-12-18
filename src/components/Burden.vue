@@ -8,7 +8,7 @@
 				  class="chart" />
 			</div>
 			<div class="burden-header">
-				<h2 class="burden-subtitle">Burden</h2>
+				<h2 class="burden-subtitle">Carga</h2>
 				<h1 class="burden-title">{{ $props.burden.title }}</h1>
 			</div>
 		</div>

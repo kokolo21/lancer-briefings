@@ -15,7 +15,7 @@
 		<div class="pilot-header-container">
 			<div class="section-header clipped-medium-backward-pilot">
 				<img src="/icons/portrait.svg" />
-				<h1>Pilot Artwork</h1>
+				<h1>Ilustración del Piloto</h1>
 			</div>
 			<div class="rhombus-back">&nbsp;</div>
 		</div>
@@ -61,11 +61,11 @@ export default {
 			let response = "<p>"
 			
 			if (this.pilot.text_appearance !== ""){
-				response += `<h2>APPEARANCE</h2> ${this.pilot.text_appearance} </hr>`;
+				response += `<h2>APARIENCIA</h2> ${this.pilot.text_appearance} </hr>`;
 			}
 
 			if (this.pilot.history !== ""){
-				response += `<h2>HISTORY</h2> ${this.pilot.history} </hr>`;
+				response += `<h2>HISTORIAL</h2> ${this.pilot.history} </hr>`;
 			}
 
 			response += "</p>"
