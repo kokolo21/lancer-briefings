@@ -1,7 +1,7 @@
 <template>
 	<div class="section-content-container" :class="{ animate: animateView }" :style="{ 'animation-delay': animationDelay }" id="pilots">
 		<div class="pilot-list-container">
-			<Pilot v-for="item in pilots" :key="item.callsign" :pilot="item" :animate="animate" />
+			<Pilot v-for="item in pilots" :key="item.id || item.callsign" :pilot="item" :animate="animate" />
 		</div>
 	</div>
 </template>

@@ -3,7 +3,7 @@
 		<div class="pilot-header-container">
 			<div class="section-header clipped-medium-backward-bio">
 				<img src="/icons/pilot.svg" />
-				<h1>{{ pilot.name }} [{{ pilot.callsign }}]</h1>
+				<h1>{{ pilot.name }} [{{ pilot.callsign || '—' }}]</h1>
 			</div>
 			<div class="rhombus-back">&nbsp;</div>
 		</div>
@@ -20,7 +20,7 @@
 			<div class="rhombus-back">&nbsp;</div>
 		</div>
 		<div class="pilot">
-			<img :src="pilotPortrait" class="portrait" />
+			<img v-if="pilotPortrait" :src="pilotPortrait" class="portrait" />
 		</div>
 	</div>
 </template>
@@ -46,10 +46,13 @@ export default {
 	},
 	computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.pilot.img?.cloud_portrait) return this.pilot.img.cloud_portrait
+      if (this.pilot.callsign) return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      return ''
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign}.webp`
+      if (this.pilot.callsign) return `/mechs/${this.pilot.callsign}.webp`
+      return this.pilot.mechs?.[0]?.frameData?.image_url || ''
     },
 	},
 	methods: {

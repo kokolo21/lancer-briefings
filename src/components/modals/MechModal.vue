@@ -58,7 +58,7 @@
       </div>
     </div>
     <div class="mech">
-      <img :src="mechPortrait" class="portrait">
+      <img v-if="mechPortrait" :src="mechPortrait" class="portrait">
     </div>
   </div>
 </template>
@@ -116,10 +116,14 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.pilot.img?.cloud_portrait) return this.pilot.img.cloud_portrait
+      if (this.pilot.callsign) return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      return ''
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.mech?.img?.cloud_portrait) return this.mech.img.cloud_portrait
+      if (this.pilot.callsign) return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      return this.mech?.frameData?.image_url || ''
     },
   },
   methods: {
@@ -131,7 +135,7 @@ export default {
       let resolveMountSlots = (type, item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.weaponsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "";
+        item.flavorName = mountObj?.name || item.data?.name || "";
 
         switch (type) {
           case 'Main':
@@ -173,7 +177,7 @@ export default {
       let resolveMechSystems = (item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.systemsData.find((obj) => { return item.id === obj.id }) || null
-        item.flavorName = mountObj?.name || "ERR: DATOS NO ENCONTRADOS";
+        item.flavorName = mountObj?.name || item.data?.name || "ERR: DATOS NO ENCONTRADOS";
 
         this.mechSystems = [...this.mechSystems, item]
       }

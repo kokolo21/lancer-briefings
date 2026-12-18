@@ -2,7 +2,7 @@
   <div class="grid-item pilot-identity" style="color:white!important">
     <div class="header">
       <div class="col grow-max">
-        <div class="heading h1">{{ pilot.callsign }}</div>
+        <div class="heading h1">{{ pilot.callsign || pilot.name }}</div>
         <div class="heading h2">({{ pilot.name }}) </div>
       </div>
       <div class="col"><img src="/faction-logos/union.svg"></div>
@@ -18,7 +18,7 @@
           <div class="col grow-max flex-container-rows" style="padding-top:5px">
             <div class="row flex-container-cols">
               <div class="col col-primary"><span class="flavor-text"> Indicativo: <b class="accent--text">{{
-                capitalize(pilot.callsign) }}</b><br> Nombre (o alias legal): <b class="accent--text">{{ pilot.name
+                pilot.callsign ? capitalize(pilot.callsign) : '—' }}</b><br> Nombre (o alias legal): <b class="accent--text">{{ pilot.name
                     }}</b><br> Trasfondo: <b class="accent--text"> {{ pilot.background }} </b></span></div>
               <div class="col">INDICATIVO DISPONIBLE <br> IDENTIDAD
                 VERIFICADA <br> DATOS PH/HR REGISTRADOS</div>
@@ -63,7 +63,7 @@
           <div class="col">
             <div class="pilot-image-container">
               <div class="pilot-image-border">
-                <img :src="pilotPortrait" class="portrait" />
+                <img v-if="pilotPortrait" :src="pilotPortrait" class="portrait" />
               </div>
             </div>
           </div>
@@ -184,10 +184,14 @@ export default {
   },
   computed: {
     pilotPortrait() {
-      return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.pilot.img?.cloud_portrait) return this.pilot.img.cloud_portrait
+      if (this.pilot.callsign) return `/pilots/${this.pilot.callsign.toUpperCase()}.webp`
+      return ''
     },
     mechPortrait() {
-      return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      if (this.activeMech?.img?.cloud_portrait) return this.activeMech.img.cloud_portrait
+      if (this.pilot.callsign) return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      return this.activeMech?.frameData?.image_url || ''
     },
     pilotGear() {
       return [...lancerData.pilot_gear, ...dustgraveData.pilot_gear, ...sotwData.pilot_gear, ...ssmrData.pilot_gear]
@@ -300,11 +304,13 @@ export default {
     },
     getSkill(skill) {
       let sk = this.skills.find((x) => x.id == skill.id);
-      return sk.name + " +" + (skill.rank * 2)
+      const name = sk?.name || skill.data?.name || skill.id;
+      return name + " +" + (skill.rank * 2)
     },
     getTalent(id, value) {
       let talent = this.talents.find((x) => x.id == id);
-      let response = talent.name + " "
+      let pilotTalent = this.pilot.talents?.find((x) => x.id == id);
+      let response = (talent?.name || pilotTalent?.data?.name || id) + " "
 
       for (let i = 0; i < value; i++) {
         response += "I"
@@ -321,7 +327,8 @@ export default {
       return response;
     },
     capitalize(str) {
-      return str.split(' ').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
+      if (!str) return '';
+      return str.split(' ').filter(Boolean).map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
     },
     reverse(str) {
       const words = str.split(' ')
