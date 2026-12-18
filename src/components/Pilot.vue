@@ -5,7 +5,7 @@
         <div class="heading h1">{{ pilot.callsign }}</div>
         <div class="heading h2">({{ pilot.name }}) </div>
       </div>
-      <div class="col"><img src="/faction-logos/msmc.svg"></div>
+      <div class="col"><img src="/faction-logos/union.svg"></div>
     </div>
     <div class="body">
       <div class="add-padding"> Registro de Protocolo de Identificación de Piloto (IDENT) Administrativo RM-4 de la Unión
