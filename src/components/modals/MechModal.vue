@@ -58,7 +58,7 @@
       </div>
     </div>
     <div class="mech">
-      <img v-if="mechPortrait" :src="mechPortrait" class="portrait">
+      <img v-if="mechPortrait" :src="mechPortrait" class="portrait" @error="onMechImgError">
     </div>
   </div>
 </template>
@@ -100,6 +100,7 @@ export default {
       flexMounts: [],
       heavyMounts: [],
       mechSystems: [],
+      mechImgFailed: false,
     }
   },
   beforeUpdate() {
@@ -122,7 +123,7 @@ export default {
     },
     mechPortrait() {
       if (this.mech?.img?.cloud_portrait) return this.mech.img.cloud_portrait
-      if (this.pilot.callsign) return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
+      if (!this.mechImgFailed && this.pilot.callsign) return `/mechs/${this.pilot.callsign.toUpperCase()}.webp`
       return this.mech?.frameData?.image_url || ''
     },
   },
@@ -185,6 +186,9 @@ export default {
         this.mechSystems = [...this.mechSystems, item]
       }
       this.activeLoadout.systems.forEach(resolveMechSystems);
+    },
+    onMechImgError() {
+      this.mechImgFailed = true
     },
     getFrameDescription(){
       return `<p> ${this.mech.frame_description} </p>`
