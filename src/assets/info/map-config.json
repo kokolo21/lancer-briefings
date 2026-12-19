@@ -1,0 +1,15 @@
+{
+  "title": "SOLO TERRA // HERCYNIA",
+  "imagePath": "/maps/solo-terra.webp",
+  "activeMarkerId": "evergreen",
+  "markers": [
+    {
+      "id": "evergreen",
+      "label": "EVERGREEN",
+      "subtitle": "Asentamiento principal // Zona de operaciones",
+      "x": 48.35,
+      "y": 65.18,
+      "color": "#ff4242"
+    }
+  ]
+}

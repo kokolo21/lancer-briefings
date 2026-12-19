@@ -21,6 +21,10 @@
 					<img src="/icons/events.svg" />
 					<span>Registros</span>
 				</router-link>
+				<router-link class="clipped-bottom-right" to="/map">
+					<img src="/icons/deployable.svg" />
+					<span>Mapa</span>
+				</router-link>
 			</o-sidebar>
 		</section>
 	</div>

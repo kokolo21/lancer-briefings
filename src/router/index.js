@@ -3,6 +3,7 @@ import { createMemoryHistory, createWebHistory, createRouter } from "vue-router"
 import Status from "@/views/StatusView.vue";
 import Pilots from "@/views/PilotsView.vue";
 import Events from "@/views/EventsView.vue";
+import MapView from "@/views/MapView.vue";
 import Config from "@/assets/info/general-config.json";
 
 const DEFAULT_TITLE = Config.defaultTitle;
@@ -31,6 +32,13 @@ const routes = [
 		component: Events,
 		props: true,
 		meta: { title: `${DEFAULT_TITLE} REGISTRO DE EVENTOS` },
+	},
+	{
+		path: "/map",
+		name: "Mapa",
+		component: MapView,
+		props: true,
+		meta: { title: `${DEFAULT_TITLE} MAPA TÁCTICO` },
 	},
 ];
 
