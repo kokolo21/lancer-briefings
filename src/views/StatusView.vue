@@ -154,7 +154,7 @@ export default {
 	height: 100%;
 	padding: 24px;
 	display: grid;
-	grid-template-columns: minmax(220px, 1fr) minmax(360px, 2.2fr) minmax(240px, 1fr);
+	grid-template-columns: minmax(270px, 1.1fr) minmax(360px, 2.2fr) minmax(240px, 1fr);
 	gap: 20px;
 	align-items: stretch;
 }
@@ -204,11 +204,29 @@ export default {
 	height: calc(100vh - 96px - 48px);
 }
 
+#status .section-header {
+	padding-left: 12px;
+	padding-right: 52px;
+	gap: 10px;
+	align-items: center;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+#status .section-header img {
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+}
+
 #status .section-header h1 {
+	min-width: 0;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	font-size: clamp(20px, 1.8vw, 30px);
+	font-size: clamp(16px, 1.25vw, 24px);
+	letter-spacing: 0.06em;
+	line-height: 1;
 }
 
 @media (max-width: 1200px) {
