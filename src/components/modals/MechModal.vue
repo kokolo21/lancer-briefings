@@ -128,10 +128,12 @@ export default {
   },
   methods: {
     getActiveLoadout() {
-      const activeLoadoutIdx = this.mech.active_loadout_index
-      this.activeLoadout = this.mech.loadouts[activeLoadoutIdx]
+      if (!this.mech?.loadouts?.length) return
+      const activeLoadoutIdx = this.mech.active_loadout_index || 0
+      this.activeLoadout = this.mech.loadouts[activeLoadoutIdx] || {}
     },
     getMechMounts() {
+      if (!this.activeLoadout?.mounts) return
       let resolveMountSlots = (type, item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.weaponsData.find((obj) => { return item.id === obj.id }) || null
@@ -174,6 +176,7 @@ export default {
       })
     },
     getMechSystems() {
+      if (!this.activeLoadout?.systems) return
       let resolveMechSystems = (item, idx, arr) => {
         item = item || {id: "", flavorName: ""}
         const mountObj = this.systemsData.find((obj) => { return item.id === obj.id }) || null

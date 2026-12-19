@@ -84,9 +84,13 @@
         </div>
         <div class="row biometrics-container">
           <div class="mech-record flex-container-cols" @click="mechModal">
-            <div style="width:100%">
+            <div v-if="activeMech.loadouts && activeMech.loadouts.length > 0" style="width:100%">
               PLANO MECÁNICO VÁLIDO [[{{ randomNumber(14, 22) }}TB]] <br />
               {{ activeMech.manufacturer.toUpperCase() }}-{{ activeMech.frame_name.toUpperCase() }} :: "{{ activeMech.name.toUpperCase() }}"
+            </div>
+            <div v-else style="width:100%">
+              PLANO MECÁNICO NO REGISTRADO <br />
+              SIN MECH ASIGNADO
             </div>
             <div>
               <i aria-hidden="true"
@@ -266,9 +270,19 @@ export default {
       if (mech) {
         this.activeMech = mech
       }
+      else if (this.pilot.mechs && this.pilot.mechs.length > 0) {
+        this.activeMech = this.pilot.mechs[0]
+      }
       else {
-        // default to missing frame in case pilot has no mechs
-        this.pilot.mechs[0] ? this.activeMech = this.pilot.mechs[0] : lancerData.frames.find((obj) => { return obj.id === 'missing_frame' })
+        this.activeMech = {
+          name: '',
+          frame_name: 'NINGUNO',
+          manufacturer: 'GMS',
+          frame_description: '',
+          mechtype: '',
+          loadouts: [],
+        }
+        return
       }
 
       let frame = this.frames.find((obj) => {
@@ -370,6 +384,7 @@ export default {
       })
     },
     mechModal() {
+      if (!this.activeMech?.loadouts?.length) return
       this.$oruga.modal.open({
         component: MechModal,
         custom: true,
