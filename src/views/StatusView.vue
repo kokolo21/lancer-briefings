@@ -22,7 +22,7 @@
 				<vue-markdown-it :source="missionMarkdown" class="markdown" />
 			</div>
 		</section>
-		<div>
+		<div class="status-side-column">
 		<section id="reserves" class="section-container" :style="{ 'animation-delay': animationDelay }">
 			<div class="section-header clipped-medium-backward">
 				<img src="/icons/squad.svg" />
@@ -46,7 +46,7 @@
 				</div>
 			</div>
 		</section>
-	</div>
+		</div>
 	</div>
 </template>
 
@@ -123,7 +123,7 @@ export default {
 		selectMission(slug) {
 			this.missionSlug = slug;
 			let m = this.missions.find(x => x.slug === this.missionSlug);
-			this.missionMarkdown = m.content;
+			if (m) this.missionMarkdown = m.content;
 		},
 		setAnimate() {
 			if (this.animate) {
@@ -145,3 +145,112 @@ export default {
 	},
 };
 </script>
+
+<style scoped>
+#status.content-container {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 100%;
+	height: 100%;
+	padding: 24px;
+	display: grid;
+	grid-template-columns: minmax(220px, 1fr) minmax(360px, 2.2fr) minmax(240px, 1fr);
+	gap: 20px;
+	align-items: stretch;
+}
+
+#status section.section-container,
+#status section.section-container#missions,
+#status section.section-container#assignment,
+#status section.section-container#reserves,
+#status section.section-container#clocks {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	height: auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+#status section.section-container#missions,
+#status section.section-container#assignment {
+	height: calc(100vh - 96px - 48px);
+}
+
+#status .section-content-container {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+#status .mission-list-container,
+#status .reserves-list-container,
+#status .clocks-list-container,
+#status #assignment .markdown {
+	flex: 1 1 auto;
+	height: auto;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+#status .status-side-column {
+	display: grid;
+	grid-template-rows: 1fr 1fr;
+	gap: 20px;
+	min-width: 0;
+	height: calc(100vh - 96px - 48px);
+}
+
+#status .section-header h1 {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: clamp(20px, 1.8vw, 30px);
+}
+
+@media (max-width: 1200px) {
+	#status.content-container {
+		height: auto;
+		grid-template-columns: minmax(220px, 1fr) minmax(320px, 2fr);
+	}
+
+	#status section.section-container#missions,
+	#status section.section-container#assignment {
+		height: 70vh;
+		min-height: 420px;
+	}
+
+	#status .status-side-column {
+		grid-column: 1 / -1;
+		grid-template-rows: none;
+		grid-template-columns: 1fr 1fr;
+		height: 320px;
+	}
+}
+
+@media (max-width: 820px) {
+	#status.content-container {
+		grid-template-columns: 1fr;
+	}
+
+	#status section.section-container#missions,
+	#status section.section-container#assignment {
+		height: auto;
+		max-height: 60vh;
+		min-height: 280px;
+	}
+
+	#status .status-side-column {
+		grid-template-columns: 1fr;
+		height: auto;
+	}
+
+	#status section.section-container#reserves,
+	#status section.section-container#clocks {
+		height: 280px;
+	}
+}
+</style>

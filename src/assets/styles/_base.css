@@ -326,6 +326,10 @@ div#router-view-container {
 	position: absolute;
 	top: 95px;
 	left: 90px;
+	right: 0;
+	bottom: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
 }
 
 div .content-container {
